@@ -6,14 +6,17 @@ function save(){localStorage.setItem(KEY,JSON.stringify(s))}function toast(t){$(
 function time(v){v=String(v).trim().replace(",",".");if(v.includes(":")){let p=v.split(":");if(p.length!==2||!/^\d+$/.test(p[0])||!/^\d{1,2}$/.test(p[1])||+p[1]>59)throw Error("Tempo inválido. Use horas:minutos, por exemplo 6:35.");return +p[0]+(+p[1])/60}let n=+v;if(!Number.isFinite(n)||n<=0)throw Error("Informe um tempo válido.");return n}
 function render(){
 $("filament").innerHTML=s.filamentos.map((f,i)=>`<option value="${i}">${safe(f.nome)} — ${money(f.preco_quilo)}/kg</option>`).join("");
+const selectedPrinter=$("printer").value;
 $("printer").innerHTML=s.impressoras.map((p,i)=>`<option value="${i}">${safe(p.nome)}</option>`).join("");
+const defaultPrinter=s.impressoras.findIndex(p=>p.nome.toLowerCase().includes("ender 3 v3 ke"));
+$("printer").value=selectedPrinter!==""?selectedPrinter:String(defaultPrinter>=0?defaultPrinter:0);
 $("profit").value=s.configuracoes.lucro_percentual;
 $("filaments").innerHTML='<table class="table"><tr><th>Filamento</th><th>Preço/kg</th><th>Densidade</th><th>Metros/kg</th><th></th></tr>'+s.filamentos.map((f,i)=>`<tr><td>${safe(f.nome)}</td><td><input type="number" min="0" step=".01" data-f="${i}" value="${f.preco_quilo}"></td><td>${f.densidade}</td><td>${f.metros_por_quilo}</td><td><button class="delete" data-del="${i}">Excluir</button></td></tr>`).join("")+'</table>';
 let c=s.configuracoes,a=c.custos_administrativos;
 let vals={kwh:c.energia.valor_kwh,defaultProfit:c.lucro_percentual,domain:a.dominio,internet:a.internet,site:a.site,ads:a.propaganda,modeling:a.modelagem,packaging:a.embalagem,shipping:a.frete,finishing:c.producao.percentual_acabamento,fixation:c.producao.custo_fixacao};
 Object.entries(vals).forEach(([id,v])=>$(id).value=v);
 $("consumables").innerHTML=c.consumiveis.map((x,i)=>`<div class="line">${safe(x.nome)} — ${money(x.valor)} <button class="delete" data-cdel="${i}">Excluir</button></div>`).join("");
-$("printers").innerHTML=s.impressoras.map((p,i)=>`<div class="printer"><b>${safe(p.nome)}</b><label>Valor de aquisição (R$)<input data-p="${i}" data-k="valor_aquisicao" type="number" value="${p.valor_aquisicao}"></label><label>Potência considerada (W)<input data-p="${i}" data-k="potencia_watts" type="number" value="${p.potencia_watts}"></label><label>Percentual de falhas (%)<input data-p="${i}" data-k="percentual_falhas" type="number" value="${p.percentual_falhas}"></label><small class="muted">${p.horas_por_dia} h/dia · ${p.dias_por_mes} dias/mês · ${p.meses_retorno} meses de retorno</small></div>`).join("");
+
 $("history").innerHTML=s.historico.length?s.historico.slice().reverse().map(h=>`<div class="line history-item"><span><strong>${safe(h.name||"Orçamento sem nome")}</strong><small>${safe(h.date)} · ${safe(h.filament)} / ${safe(h.printer)} · ${h.weight}g · ${safe(h.timeLabel)}</small></span><b>${money(h.unitPrice)}</b></div>`).join(""):'<p class="muted">Nenhum orçamento salvo.</p>';
 }
 function calc(){try{let f=s.filamentos[+$("filament").value],p=s.impressoras[+$("printer").value],w=num($("weight").value),t=time($("time").value),q=num($("qty").value),l=num($("length").value),profit=$("profit").value===""?s.configuracoes.lucro_percentual:num($("profit").value),c=s.configuracoes,a=c.custos_administrativos;if(w<=0||q<=0||t<=0||l<0||profit<0)throw Error("Confira peso, tempo, quantidade, comprimento e lucro.");
@@ -31,7 +34,7 @@ $("filaments").onclick=e=>{let i=e.target.dataset.del;if(i!==undefined&&confirm(
 $("filaments").onchange=e=>{let i=e.target.dataset.f;if(i!==undefined){s.filamentos[+i].preco_quilo=num(e.target.value);save();render()}};
 $("addConsumable").onsubmit=e=>{e.preventDefault();s.configuracoes.consumiveis.push({nome:$("cname").value.trim(),valor:num($("cvalue").value)});save();render();e.target.reset()};
 $("consumables").onclick=e=>{let i=e.target.dataset.cdel;if(i!==undefined){s.configuracoes.consumiveis.splice(+i,1);save();render()}};
-$("printers").onchange=e=>{let i=e.target.dataset.p;if(i!==undefined){s.impressoras[+i][e.target.dataset.k]=num(e.target.value);save();toast("Impressora atualizada.")}};
+
 $("saveCfg").onclick=()=>{let c=s.configuracoes,a=c.custos_administrativos;c.energia.valor_kwh=num($("kwh").value);c.lucro_percentual=num($("defaultProfit").value);a.dominio=num($("domain").value);a.internet=num($("internet").value);a.site=num($("site").value);a.propaganda=num($("ads").value);a.modelagem=num($("modeling").value);a.embalagem=num($("packaging").value);a.frete=num($("shipping").value);c.producao.percentual_acabamento=num($("finishing").value);c.producao.custo_fixacao=num($("fixation").value);save();$("profit").value=c.lucro_percentual;toast("Configurações salvas.")};
 $("clearHistory").onclick=()=>{if(confirm("Apagar histórico?")){s.historico=[];save();render()}};
 $("export").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:"application/json"}));a.href=u;a.download="dzu-lab-backup.json";a.click();URL.revokeObjectURL(u)};
