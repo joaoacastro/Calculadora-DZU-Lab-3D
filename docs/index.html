@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111713" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>.:DZU Lab 3D — Calculadora:.</title>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <b>DZU</b><span>DZU LAB <small>3D • PRECIFICAÇÃO</small></span>
+      </div>
+      <nav>
+        <button class="active" data-page="calc">Calculadora</button
+        ><button data-page="fil">Filamentos</button
+        ><button data-page="cfg">Configurações</button
+        ><button data-page="hist">Histórico</button>
+      </nav>
+      <p class="local">● Dados salvos neste dispositivo</p>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <small>DZU LAB 3D</small>
+          <h1 id="title">Calculadora</h1>
+        </div>
+        <div>
+          <button id="export">Exportar dados</button
+          ><button id="import">Importar</button
+          ><input id="file" type="file" accept="application/json" hidden />
+        </div>
+      </header>
+      <section id="calc" class="page active">
+        <div class="intro">
+          <h2>Monte seu orçamento.</h2>
+          <p>
+            Informe os dados da impressão para calcular custos e preço de venda.
+          </p>
+        </div>
+        <div class="columns">
+          <article class="card">
+            <h3>01 · Dados da impressão</h3>
+            <div class="grid">
+              <label>Filamento<select id="filament"></select></label
+              ><label>Impressora<select id="printer"></select></label>
+              <label
+                >Peso total (g)<input
+                  id="weight"
+                  type="number"
+                  value="100"
+                  min=".01"
+                  step=".01" /></label
+              ><label
+                >Comprimento (m)<input
+                  id="length"
+                  type="number"
+                  value="0"
+                  min="0"
+                  step=".01"
+              /></label>
+              <label
+                >Tempo (ex.: 6:35)<input
+                  id="time"
+                  value="2:00"
+                  inputmode="decimal" /></label
+              ><label
+                >Quantidade de peças<input
+                  id="qty"
+                  type="number"
+                  value="1"
+                  min="1"
+              /></label>
+              <label
+                >Lucro (%)<input id="profit" type="number" min="0" step=".1"
+              /></label>
+            </div>
+            <p class="note">
+              Peso, comprimento e tempo representam a impressão inteira, mesmo
+              quando várias peças são produzidas na mesma mesa.
+            </p>
+            <button class="primary" id="calculate">Calcular orçamento →</button>
+            <p id="error" class="error"></p>
+          </article>
+          <article class="card">
+            <h3>02 · Resultado do orçamento</h3>
+            <div class="hero">
+              <small>PREÇO DE VENDA POR PEÇA</small
+              ><strong id="unitPrice">R$ 0,00</strong
+              ><span id="subtitle">Preencha os dados e calcule</span>
+            </div>
+            <div class="twocol">
+              <div>Custo por peça<strong id="unitCost">R$ 0,00</strong></div>
+              <div>Lucro por peça<strong id="unitProfit">R$ 0,00</strong></div>
+            </div>
+            <h4>Composição do orçamento <small>VALORES TOTAIS</small></h4>
+            <div id="breakdown"></div>
+            <p id="consumption" class="muted"></p>
+            <label class="budget-name"
+              >Nome do orçamento<input
+                id="budgetName"
+                type="text"
+                maxlength="80"
+                placeholder="Ex.: Porta-retratos"
+                autocomplete="off" /></label
+            ><button class="secondary" id="save" disabled>
+              Salvar orçamento
+            </button>
+          </article>
+        </div>
+      </section>
+      <section id="fil" class="page">
+        <div class="intro">
+          <h2>Seus materiais.</h2>
+          <p>
+            Edite preços e cadastre novos filamentos. Alterações ficam neste
+            navegador.
+          </p>
+        </div>
+        <article class="card">
+          <h3>Filamentos cadastrados</h3>
+          <div id="filaments"></div>
+          <form id="addFil" class="grid">
+            <label
+              >Nome<input id="fname" required placeholder="Ex.: ABS" /></label
+            ><label
+              >Preço/kg (R$)<input
+                id="fprice"
+                type="number"
+                min="0"
+                step=".01"
+                required /></label
+            ><label
+              >Densidade<input
+                id="fdensity"
+                type="number"
+                value="1.24"
+                step=".01"
+                required /></label
+            ><label
+              >Metros/kg<input
+                id="fmeters"
+                type="number"
+                value="335"
+                step=".01"
+                required /></label
+            ><button class="primary">Adicionar filamento</button>
+          </form>
+        </article>
+      </section>
+      <section id="cfg" class="page">
+        <div class="intro">
+          <h2>Preferências e custos.</h2>
+          <p>Personalize os parâmetros utilizados nos cálculos.</p>
+        </div>
+        <article class="card">
+          <h3>Energia e custos</h3>
+          <div class="grid">
+            <label
+              >Valor do kWh (R$)<input
+                id="kwh"
+                type="number"
+                step=".001" /></label
+            ><label
+              >Lucro padrão (%)<input
+                id="defaultProfit"
+                type="number"
+                step=".1"
+            /></label>
+            <label
+              >Domínio (R$/mês)<input
+                id="domain"
+                type="number"
+                step=".01" /></label
+            ><label
+              >Internet (R$/mês)<input id="internet" type="number" step=".01"
+            /></label>
+            <label
+              >Site (R$/mês)<input id="site" type="number" step=".01" /></label
+            ><label
+              >Propaganda (R$/mês)<input id="ads" type="number" step=".01"
+            /></label>
+            <label
+              >Modelagem (R$ por impressão)<input
+                id="modeling"
+                type="number"
+                step=".01" /></label
+            ><label
+              >Embalagem (R$ por impressão)<input
+                id="packaging"
+                type="number"
+                step=".01"
+            /></label>
+            <label
+              >Frete (R$ por impressão)<input
+                id="shipping"
+                type="number"
+                step=".01" /></label
+            ><label
+              >Acabamento (%)<input
+                id="finishing"
+                type="number"
+                step=".1" /></label
+            ><label
+              >Fixação (R$)<input id="fixation" type="number" step=".01"
+            /></label>
+          </div>
+          <h3>Consumíveis</h3>
+          <div id="consumables"></div>
+          <form id="addConsumable" class="grid">
+            <label>Nome<input id="cname" required /></label
+            ><label
+              >Valor (R$)<input
+                id="cvalue"
+                type="number"
+                min="0"
+                step=".01"
+                required /></label
+            ><button class="secondary">Adicionar consumível</button>
+          </form>
+          <h3>Impressoras (catálogo pré-configurado)</h3>
+          <p class="muted">
+            Ajuste localmente valor de aquisição, potência e percentual de
+            falhas. Não é possível cadastrar novos modelos nesta versão.
+          </p>
+          <div id="printers"></div>
+          <button class="primary" id="saveCfg">Salvar configurações</button>
+        </article>
+      </section>
+      <section id="hist" class="page">
+        <div class="intro">
+          <h2>Orçamentos anteriores.</h2>
+          <p>Histórico salvo localmente neste dispositivo.</p>
+        </div>
+        <article class="card">
+          <button class="danger" id="clearHistory">Limpar histórico</button>
+          <div id="history"></div>
+        </article>
+      </section>
+      <footer>
+        DZU LAB 3D · Calculadora de precificação · Seus dados ficam neste
+        dispositivo
+      </footer>
+    </main>
+    <div id="toast"></div>
+    <script src="js/defaults.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
