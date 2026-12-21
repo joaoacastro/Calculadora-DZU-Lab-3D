@@ -1,0 +1,41 @@
+
+{
+    "impressoras": [
+        {
+            "nome": "Ender 3 V3 KE",
+            "valor_aquisicao": 1900.0,
+            "horas_por_dia": 8,
+            "dias_por_mes": 25,
+            "meses_retorno": 10,
+            "potencia_watts": 350,
+            "percentual_falhas": 5
+        },
+        {
+            "nome": "Ender 3 KE",
+            "valor_aquisicao": 1880.0,
+            "horas_por_dia": 8,
+            "dias_por_mes": 25,
+            "meses_retorno": 10,
+            "potencia_watts": 270,
+            "percentual_falhas": 5
+        },
+        {
+            "nome": "Ender 3 B",
+            "valor_aquisicao": 2365.63,
+            "horas_por_dia": 8,
+            "dias_por_mes": 25,
+            "meses_retorno": 12,
+            "potencia_watts": 270,
+            "percentual_falhas": 8
+        },
+        {
+            "nome": "Anet A8",
+            "valor_aquisicao": 1430.0,
+            "horas_por_dia": 6,
+            "dias_por_mes": 15,
+            "meses_retorno": 10,
+            "potencia_watts": 270,
+            "percentual_falhas": 15
+        }
+    ]
+}

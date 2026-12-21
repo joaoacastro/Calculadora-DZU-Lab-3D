@@ -1,0 +1,65 @@
+
+{
+    "filamentos": [
+        {
+            "nome": "ABS",
+            "preco_quilo": 0.0,
+            "densidade": 1.04,
+            "metros_por_quilo": 335.0
+        },
+        {
+            "nome": "ABS ENGENHARIA",
+            "preco_quilo": 0.0,
+            "densidade": 1.04,
+            "metros_por_quilo": 335.0
+        },
+        {
+            "nome": "ABS PREMIUM",
+            "preco_quilo": 0.0,
+            "densidade": 1.04,
+            "metros_por_quilo": 335.0
+        },
+        {
+            "nome": "NYLON",
+            "preco_quilo": 0.0,
+            "densidade": 1.52,
+            "metros_por_quilo": 335.0
+        },
+        {
+            "nome": "PETG",
+            "preco_quilo": 109.90,
+            "densidade": 1.27,
+            "metros_por_quilo": 335.0
+        },
+        {
+            "nome": "FLEXÍVEL",
+            "preco_quilo": 0.0,
+            "densidade": 1.22,
+            "metros_por_quilo": 335.0
+        },
+        {
+            "nome": "PLA",
+            "preco_quilo": 100.0,
+            "densidade": 1.24,
+            "metros_por_quilo": 335.0
+        },
+        {
+            "nome": "PLA FLEX",
+            "preco_quilo": 0.0,
+            "densidade": 1.18,
+            "metros_por_quilo": 335.0
+        },
+        {
+            "nome": "WOOD",
+            "preco_quilo": 0.0,
+            "densidade": 0.8,
+            "metros_por_quilo": 335.0
+        },
+        {
+            "nome": "Solúvel HIPS + SOLVENTE",
+            "preco_quilo": 0.0,
+            "densidade": 1.05,
+            "metros_por_quilo": 335.0
+        }
+    ]
+}

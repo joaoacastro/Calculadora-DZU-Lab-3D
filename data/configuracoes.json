@@ -1,0 +1,30 @@
+
+{
+    "energia": {
+        "valor_kwh": 1.02
+    },
+    "custos_administrativos": {
+        "dominio": 0.0,
+        "internet": 153.90,
+        "site": 0.0,
+        "propaganda": 0.0,
+        "modelagem": 0.0,
+        "embalagem": 0.0,
+        "frete": 0.0
+    },
+    "producao": {
+        "percentual_acabamento": 10.0,
+        "custo_fixacao": 0.20
+    },
+    "consumiveis": [
+        {
+            "nome": "Base magnética PEI",
+            "valor": 149.0
+        },
+        {
+            "nome": "Bico",
+            "valor": 50.0
+        }
+    ],
+    "lucro_percentual": 100.0
+}
